@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <meta>
+      <meta>
+      <title></title>
+      <style>
+        body{
+          background-color: sandybrown;
+        }
+         .optionset{
+         background-color: #97a1bd;
+
+         } 
+         select{
+         background-color: #F2E2B1;
+         padding: 7px;
+         border-radius: 5px;
+         margin-left: 5px;
+         margin-right: 5px;
+         }
+         input{
+         background-color: lavonder;
+         width: 20%;
+         margin-top:40px;
+         height:25px;
+         padding: 7px;
+         border-radius: 5px;
+         border: transparent;
+         }
+        #btn{
+         background-color: pige;
+         border-radius: 50px;
+         padding: 7px;
+         margin-left: 5px;
+         }
+         div{
+          color:red;
+          font-size: 20px;
+          margin-top: 15px;
+          font-weight: bold;
+
+         }
+         input::placeholder{
+          color: black;
+         }
+
+      </style>
+   </head>
+   <body>
+    <h1>CALCULATOR</h1>
+      <input  id="num1" placeholder="Enter first number">
+      <select id="operator">
+         <option class="optionset" value="add">Addition</option>
+         <option class="optionset" value="subtract">Subration</option>
+         <option class="optionset" value="multiply">Muliplication</option>
+         <option class="optionset" value="divide">Division</option>
+      </select>
+      <input  id="num2" placeholder="Enter second number">
+      <button id="btn" onclick="calculate()">calculate</button>
+      <div id="result"></div>
+      <script>
+         function add(a, b) {
+           return a + b;
+         }
+         
+         function subtract(a, b) {
+           return a - b;
+         }
+         
+         function multiply(a, b) {
+           return a * b;
+         }
+         
+         function divide(a, b) {
+           return a / b;
+         }
+         
+         function Result(value) {
+           document.getElementById('result').innerHTML = "Result: " + value;
+         }
+         
+         function calculate() {
+           var num1 = Number(document.getElementById('num1').value);
+           var num2 = Number(document.getElementById('num2').value);
+           var operator = document.getElementById('operator').value;
+         
+           var result;
+          
+
+          
+           if (operator === 'add') {
+             result = add(num1, num2);
+             Result(result);
+           } else if (operator === 'subtract') {
+         
+             result = subtract(num1, num2);
+             Result(result);
+           } else if (operator === 'multiply') {
+         
+             result = multiply(num1, num2);
+             Result(result);
+           } else if (operator === 'divide') {
+            if(num2==0){
+            document.getElementById('result').innerHTML = "Enter valid number";
+          }else{
+             result = divide(num1, num2);
+             Result(result);
+           }
+         }
+         }
+       
+      </script>
+   </body>
+</html>
